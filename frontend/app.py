@@ -40,7 +40,8 @@ if st.button("Analyze resume", type="primary"):
 if "jobs" in st.session_state:
     st.subheader("Closest resume categories")
     st.caption("Labels come from the public LiveCareer dataset, which has no "
-               "Data Science category, so treat these as rough hints.")    cols = st.columns(3)
+               "Data Science category, so treat these as rough hints.")
+    cols = st.columns(3)
     for col, (name, _) in zip(cols, st.session_state["cats"]):
         col.metric("Category", name)
 
