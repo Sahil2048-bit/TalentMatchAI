@@ -45,3 +45,13 @@ def recommend_jobs(resume_text, k=5):
             "missing": gap["missing"],
         })
     return results
+
+
+def predict_top_categories(resume_text, n=3):
+    """Return the n most likely categories (scores are not percentages)."""
+    r = _resources()
+    X = r["vectorizer"].transform([preprocess_text(resume_text)])
+    scores = r["classifier"].decision_function(X)[0]
+    classes = r["classifier"].classes_
+    order = scores.argsort()[::-1][:n]
+    return [(classes[i], float(scores[i])) for i in order]
