@@ -11,3 +11,5 @@ MODELS_DIR = BASE_DIR / "models"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_FALLBACKS = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.7-flash"]

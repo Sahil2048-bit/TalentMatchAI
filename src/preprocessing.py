@@ -35,3 +35,10 @@ def preprocess_dataframe(df):
         )
     )
     return df
+def preprocess_text(text):
+    """Clean one resume text the same way as the training data."""
+    cleaned = clean_text(text)
+    return " ".join(
+        lemmatizer.lemmatize(w) for w in cleaned.split()
+        if w not in STOP_WORDS and len(w) > 1
+    )

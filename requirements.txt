@@ -5,7 +5,7 @@ nltk
 spacy
 sentence-transformers
 faiss-cpu
-google-generativeai
+google-genai
 python-dotenv
 pdfplumber
 python-docx
