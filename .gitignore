@@ -11,6 +11,3 @@ models/*.npy
 *.pdf
 New Text Document*
 .pytest_cache/
-!models/resume_classifier.pkl
-!models/job_embeddings.npy
-!data/processed/jobs_sample.csv
